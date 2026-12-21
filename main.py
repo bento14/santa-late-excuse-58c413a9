@@ -30,6 +30,7 @@ def main():
     text = entry()
     assert 1 <= len(text) <= CHARACTER_CAP, len(text)
     assert "\n" not in text and text.strip() == text
+    assert "  " not in text, "one clean sweep, no doubled spaces"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(text)
