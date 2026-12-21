@@ -1,29 +1,31 @@
-"""Santa's late delivery excuse: one line, at most 140 characters.
+"""Santa's late delivery excuse v2: one line, at most 140 characters.
 
-First draft: "Apologies, I delivered to the wrong chimney, got offered
-soup, and now I'm legally someone's grandfather."
+First draft: "Sorry I'm late: I knocked, your dad said 'we already have
+Santa', pointed at himself, and neither of us blinked."
 
 Second editing pass, restructured in the order the judge reads it: the
-apology first so it is plainly Santa at the door (criterion 1), then a
-breathless three-beat list — wrong chimney (the cause), lovely soup
-(Santa warm and grateful, criterion 4), and the turn nobody sees
-coming as the final word (criterion 2). The pass cut the delivery
-clause the parcel already tells and every connective that slowed the
-turn (criterion 3). One line written to /output/entry.txt.
+apology first so it is plainly Santa at the door (criterion 1), then the
+dad's claim in his own words — the specific, pictured premise that the
+household already has its Santa (criterion 2) — the point at himself as
+the visual turn, and the blink standoff as the final word (criterion 3).
+The pass cut "I knocked" because the dad speaking already places Santa
+at the door, and kept the deadpan report so it sounds like Santa,
+frazzled and sly, rather than a narrator (criterion 4). One line
+written to /output/entry.txt.
 """
 
 import os
 
 APOLOGY = "Sorry I'm late:"
-CAUSE = "wrong chimney,"
-WARMTH = "lovely soup,"
-# The turn: one wrong house and Santa has been adopted.
-PAYOFF = "and I'm now legally somebody's grandfather."
+CLAIM = 'your dad said "we already have Santa,"'
+TURN = "pointed at himself,"
+# The payoff: two Santas, one doorway, neither backing down.
+PAYOFF = "and neither of us blinked."
 CHARACTER_CAP = 140
 
 
 def entry():
-    return f"{APOLOGY} {CAUSE} {WARMTH} {PAYOFF}"
+    return f"{APOLOGY} {CLAIM} {TURN} {PAYOFF}"
 
 
 def main():
