@@ -33,6 +33,10 @@ def main():
     assert 1 <= len(text) <= CHARACTER_CAP, len(text)
     assert "\n" not in text and text.strip() == text
     assert "  " not in text, "one clean sweep, no doubled spaces"
+    # Finisher pass: lock the beat order so a later tweak cannot move the
+    # punchline off the final word or drop the dad's claim from the setup.
+    assert text.startswith(APOLOGY) and text.endswith("blinked.")
+    assert text.index("already have Santa") < text.index("blinked")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(text)
